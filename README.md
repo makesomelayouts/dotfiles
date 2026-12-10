@@ -29,6 +29,7 @@ dotfiles/
 │   └── nvim/                 # git submodule
 ├── gnome/
 │   ├── dconf/*.ini           # настройки GNOME
+│   ├── dump-dconf.sh         # пересоздать дампы (с фильтром секретов)
 │   └── extensions.txt        # список расширений
 ├── packages/
 │   └── core.txt              # минимальный набор пакетов
@@ -50,6 +51,7 @@ dotfiles/
 | `.config/mpv/mpv.conf` | настройки mpv |
 | `.config/nvim/` | отдельный репозиторий [makesomelayouts/nvim](https://github.com/makesomelayouts/nvim), подключён как submodule |
 | `gnome/dconf/*.ini` | дампы `dconf` для interface, wm, keybindings, mutter, shell, background, media-keys, peripherals |
+| `gnome/dump-dconf.sh` | пересоздаёт дампы и вырезает токены/пароли/API-ключи |
 | `gnome/extensions.txt` | включённые расширения GNOME (только ID, без бинарников) |
 | `packages/core.txt` | пакеты, без которых dotfiles не заведутся |
 
@@ -121,6 +123,15 @@ stow --delete --target="$HOME" .
 # или точечно:
 dconf load /org/gnome/desktop/interface/ < gnome/dconf/desktop__interface.ini
 ```
+
+Пересоздать дампы после изменения настроек:
+
+```bash
+./gnome/dump-dconf.sh
+```
+
+Скрипт вырезает ключи, похожие на токены, пароли и API-ключи, чтобы они
+не попали в публичный репозиторий. Всё равно проверяй diff перед коммитом.
 
 ### tmux
 
