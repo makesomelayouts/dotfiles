@@ -1,0 +1,16 @@
+# minimal packages needed by these dotfiles (Arch-based)
+git
+zsh
+stow
+neovim
+tmux
+eza
+bat
+fzf
+fd
+ripgrep
+zoxide
+fastfetch
+mpv
+btop
+cava

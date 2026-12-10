@@ -1,0 +1,66 @@
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/master/doc/json_schema.json",
+  "logo": {
+    "type": "auto",
+    "position": "auto",
+    "width": 20
+  },
+  "modules": [
+    {
+      "type": "custom",
+      "format": "make software great again (w/o ai slop)"
+    },
+    {
+      "type": "kernel",
+      "key": "🐧 kernel"
+    },
+    {
+      "type": "uptime",
+      "key": "⏱️ uptime"
+    },
+    {
+      "type": "bluetooth",
+      "key": "ᚼ bluetooth"
+    },
+    {
+      "type": "os",
+      "key": "💻 os"
+    },
+    {
+      "type": "de",
+      "key": "🪟 de"
+    },
+    {
+      "type": "packages",
+      "key": "📦 packages"
+    },
+    {
+      "type": "shell",
+      "key": "🐚 shell"
+    },
+    {
+      "type": "cpu",
+      "key": "🔳 cpu"
+    },
+    {
+      "type": "gpu",
+      "key": "🎟  gpu"
+    },
+    {
+      "type": "memory",
+      "key": "➖ memory"
+    },
+    {
+      "type": "swap",
+      "key": "🔄 swap"
+    },
+    {
+      "type": "disk",
+      "key": "🖴  disk"
+    },
+    {
+      "type": "custom",
+      "format": "『  @makesomelayouts.ᐟ.ᐟ  』ᥫ᭡"
+    }
+  ]
+}

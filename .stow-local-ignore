@@ -1,0 +1,11 @@
+\.github
+\.git
+\.gitmodules
+\.gitignore
+\.stow-local-ignore
+LICENSE
+README\.md
+install\.sh
+backup\.sh
+gnome
+packages

@@ -1,0 +1,12 @@
+# local machine overrides (never committed)
+.zshrc.local
+.gitconfig.local
+*.local
+
+# editor / OS junk
+*.bak
+*.swp
+.DS_Store
+
+# local backups
+backups/
