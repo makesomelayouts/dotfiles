@@ -169,10 +169,13 @@ for `herd-lite` and `sourcecraft`. Adjust or remove them for your system.
 
 ## Update
 
-Use this after changing any tracked config. `dump-dconf.sh` re-reads the current
-GNOME settings and rewrites `gnome/dconf`, and also strips tokens, passwords and
-API keys. The commit records the change, and the tag records the full state so
-you can return to it later.
+Use this after changing something tracked in this repo: `.zshrc`, `.p10k.zsh`,
+`.tmux.conf`, fastfetch, mpv, or GNOME settings. `dump-dconf.sh` re-reads the
+current GNOME settings and rewrites `gnome/dconf`, and also strips tokens,
+passwords and API keys. The commit records the change, and the tag records the
+full state so you can return to it on a new machine or after a broken
+experiment. Installing apps or editing files outside the repo does not need an
+update.
 
 ```bash
 cd ~/dotfiles
@@ -185,8 +188,10 @@ git push origin main --tags
 
 ## Revert
 
-Tags are read-only snapshots. Check out an old tag to inspect the whole setup,
-or restore a single file without touching the rest of the repo.
+Use this when a change broke something, an experiment is not worth keeping, or
+you need the setup from an older machine. Tags are read-only snapshots: check
+out an old tag to inspect the whole setup, or restore a single file without
+touching the rest of the repo.
 
 ```bash
 git switch --detach endeavouros-gnome-11.12.2026
