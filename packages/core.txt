@@ -1,5 +1,6 @@
 # minimal packages needed by these dotfiles (Arch-based)
 git
+github-cli
 zsh
 stow
 neovim
