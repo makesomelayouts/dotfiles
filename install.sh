@@ -157,6 +157,51 @@ install_tpm() {
   fi
 }
 
+set_default_shell() {
+  local user zsh_bin current answer
+  user="$(id -un)"
+  current="$(getent passwd "$user" | cut -d: -f7)"
+
+  if [[ "$current" == */zsh ]]; then
+    echo "Default shell is already zsh."
+    return 0
+  fi
+
+  zsh_bin="$(command -v zsh || true)"
+  if [[ -z "$zsh_bin" ]]; then
+    echo "zsh not found; skipping the default shell change."
+    return 0
+  fi
+
+  if $DRY_RUN; then
+    echo "[dry-run] chsh -s ${zsh_bin} ${user}"
+    return 0
+  fi
+
+  if ! $ASSUME_YES; then
+    read -r -p "Set zsh as the default shell? [Y/n] " answer
+    case "${answer:-Y}" in
+      [Nn]*) echo "Keeping ${current}."; return 0 ;;
+    esac
+  fi
+
+  if ! grep -qx "$zsh_bin" /etc/shells 2>/dev/null; then
+    echo "${zsh_bin}" | sudo tee -a /etc/shells >/dev/null
+  fi
+
+  if chsh -s "$zsh_bin"; then
+    echo "Default shell changed to ${zsh_bin}. Log out and back in."
+    return 0
+  fi
+
+  echo "chsh failed, trying usermod ..."
+  if sudo usermod -s "$zsh_bin" "$user"; then
+    echo "Default shell changed to ${zsh_bin}. Log out and back in."
+  else
+    echo "Could not change the default shell. Run manually: chsh -s ${zsh_bin}"
+  fi
+}
+
 apply_gnome() {
   local f name path
   command -v dconf >/dev/null 2>&1 || return 0
@@ -187,6 +232,7 @@ main() {
 
   stow_dotfiles
   install_tpm
+  set_default_shell
 
   if $APPLY_GNOME; then
     apply_gnome
@@ -196,9 +242,6 @@ main() {
 
   echo
   echo "Done."
-  if [[ "${SHELL}" != */zsh ]]; then
-    echo "Default shell is ${SHELL}; switch with: chsh -s /usr/bin/zsh"
-  fi
   echo "GNOME extensions list: ${REPO_DIR}/gnome/extensions.txt"
   echo "Install them with Extension Manager or gnome-extensions install."
   if $DRY_RUN; then

@@ -40,14 +40,14 @@ a separate repository and is pulled in as a git submodule.
 Run this on a fresh Arch or EndeavourOS install. The script backs up existing
 configs to `~/.dotfiles-backup/`, installs the packages from `packages/core.txt`,
 creates the stow symlinks, initialises the nvim submodule, installs tpm and its
-plugins, and optionally loads the GNOME dconf dumps.
+plugins, offers to set zsh as the default shell, and optionally loads the GNOME
+dconf dumps.
 
 ```bash
 sudo pacman -S --needed git stow
 git clone https://github.com/makesomelayouts/dotfiles.git ~/dotfiles
 cd ~/dotfiles
 ./install.sh --gnome
-chsh -s /usr/bin/zsh
 ```
 
 Log out and back in after the first run, then install the extensions listed in
